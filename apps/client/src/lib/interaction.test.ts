@@ -81,7 +81,7 @@ describe('UI card interaction state machine', () => {
     });
   });
 
-  it('supports two-step Przeszczep selection across players', () => {
+  it('supports two-step Podmianka selection across players', () => {
     const game = makeClientGame();
     let state = createInitialInteraction();
     state = selectCard(game, state, game.myHand[2]); // transplant

@@ -16,11 +16,11 @@ const serverApp = createServerApp({
 });
 
 serverApp.httpServer.listen(PORT, HOST, () => {
-  console.log(`[wirus-server] Listening on http://${HOST}:${PORT}`);
+  console.log(`[dudemia-server] Listening on http://${HOST}:${PORT}`);
 });
 
 const shutdown = async () => {
-  console.log('[wirus-server] Shutting down gracefully...');
+  console.log('[dudemia-server] Shutting down gracefully...');
   await serverApp.close();
   process.exit(0);
 };

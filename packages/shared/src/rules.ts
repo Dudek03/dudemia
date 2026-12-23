@@ -303,7 +303,7 @@ export function validateEpidemicTransfers(
   const maxPossible = maxBipartiteMatching(sources, targets);
 
   if (maxPossible === 0) {
-    return { ok: false, error: 'Brak możliwych celów do przeniesienia wirusów w Epidemii.' };
+    return { ok: false, error: 'Brak możliwych celów do przeniesienia wirusów kartą Apsik!.' };
   }
   if (transfers.length !== maxPossible) {
     return {
@@ -334,7 +334,7 @@ export function validateEpidemicTransfers(
     if (!tgt) {
       return {
         ok: false,
-        error: 'Cel Epidemii musi być zdrowym (sterylnym) organem innego gracza.',
+        error: 'Cel karty Apsik! musi być zdrowym (sterylnym) organem innego gracza.',
       };
     }
     if (!canEpidemicVirusHitSterile(src.virus, tgt.slot)) {

@@ -195,8 +195,8 @@ export function LobbyScreen({
                 <div className="deck-stat">
                   <span className="deck-stat-num">{totalTherapies}</span>
                   <span className="deck-stat-lbl">
-                    Terapie (P:{deck.therapies.transplant} Z:{deck.therapies.organ_thief} E:
-                    {deck.therapies.epidemic} R:{deck.therapies.latex_glove} B:
+                    Terapie (Podm.:{deck.therapies.transplant} Czar.R:{deck.therapies.organ_thief} Apsik:
+                    {deck.therapies.epidemic} Dezy.:{deck.therapies.latex_glove} Kart.:
                     {deck.therapies.medical_error})
                   </span>
                 </div>

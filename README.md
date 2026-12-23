@@ -1,4 +1,4 @@
-# WIRUS! Online
+# DUDEMIA! Online
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
@@ -8,7 +8,7 @@
 ![Socket.IO](https://img.shields.io/badge/Socket.IO-4.8-010101?logo=socketdotio&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Vitest-3.2_(84_tests)-6E9F18?logo=vitest&logoColor=white)
 
-Przeglądarkowa, wieloosobowa adaptacja gry karcianej **WIRUS!** zbudowana jako **TypeScript monorepo** (klient + serwer + współdzielony silnik zasad) dla **2 do 10 graczy**, zoptymalizowana pod **komputery i urządzenia mobilne**. System łączy autorytatywny serwer real-time (**Node.js + Express + Socket.IO** z serwowaniem plików statycznych klienta pod hosting typu **ct8.pl**) z responsywnym interfejsem **React + Vite** i autorskimi kartami wektorowymi SVG minimalizującymi *visual clutter*.
+Przeglądarkowa, wieloosobowa gra karciana **DUDEMIA!** zbudowana jako **TypeScript monorepo** (klient + serwer + współdzielony silnik zasad) dla **2 do 10 graczy**, zoptymalizowana pod **komputery i urządzenia mobilne**. System łączy autorytatywny serwer real-time (**Node.js + Express + Socket.IO** z serwowaniem plików statycznych klienta pod hosting typu **ct8.pl**) z responsywnym interfejsem **React + Vite** i autorskimi kartami wektorowymi SVG minimalizującymi *visual clutter*.
 
 ---
 
@@ -21,11 +21,11 @@ Przeglądarkowa, wieloosobowa adaptacja gry karcianej **WIRUS!** zbudowana jako 
 - **Szybki rewanż:** Ekran podsumowania po zakończeniu partii z opcjami **„Zagraj ponownie”** oraz **„Wróć do lobby”** bez utraty kodu pokoju.
 
 ### Inteligentne skalowanie talii (2–10 graczy)
-- **Podgląd składu talii na żywo w lobby:** Talia skaluje się automatycznie do liczby graczy, utrzymując oryginalne proporcje organów, wirusów, szczepionek i terapii oraz limitując *Rękawicę lateksową* do 1 szt., aby przy 8–10 osobach zachować płynne tempo gry.
+- **Podgląd składu talii na żywo w lobby:** Talia skaluje się automatycznie do liczby graczy, utrzymując zbalansowane proporcje organów, wirusów, szczepionek i terapii oraz limitując *Dezynfekcję* do 1 szt., aby przy 8–10 osobach zachować płynne tempo gry.
 - **Doprecyzowane reguły silnika:**
   - Wygrana następuje przy **4 zdrowych organach** (nawet jeśli 5. organ przy karcie wielokolorowej jest zarażony).
   - Po wyczerpaniu talii stos odrzuconych jest **tasowany i dokładany pod spód** pozostałych nieużytych kart.
-  - **Epidemia** wykorzystuje algorytm maksymalnego skojarzenia w grafie dwudzielnym — gracz wybiera konkretne cele dla swoich wirusów, a UI podpowiada wyłącznie ruchy gwarantujące przeniesienie maksymalnej możliwej liczby wirusów.
+  - **Apsik!** wykorzystuje algorytm maksymalnego skojarzenia w grafie dwudzielnym — gracz wybiera konkretne cele dla swoich wirusów, a UI podpowiada wyłącznie ruchy gwarantujące przeniesienie maksymalnej możliwej liczby wirusów.
 
 ### Czytelny interfejs bez *visual clutter* (Desktop + Mobile)
 - **Dwa przełączalne skiny kart i stołu (zapisywane w `localStorage`):**
@@ -37,7 +37,7 @@ Przeglądarkowa, wieloosobowa adaptacja gry karcianej **WIRUS!** zbudowana jako 
   - **Zarażony (1 wirus):** nakładka z **teksturą popękania** (tęczowe pęknięcie, gdy wirus jest wielokolorowy).
   - **Zaszczepiony (1 szczepionka):** **lśniąca poświata i ramka `+1`** (pryzmatyczna poświata dla szczepionki wielokolorowej).
   - **Uodporniony (2 szczepionki):** **podwójne obramowanie + złota poświata + ikona tarczy z kłódką**.
-- **Sterowanie tap/click-to-play:** Kliknięcie karty w wachlarzu automatycznie podświetla wyłącznie legalne cele na stole (obsługując również wieloetapowy wybór dla *Przeszczepu* i *Epidemii*).
+- **Sterowanie tap/click-to-play:** Kliknięcie karty w wachlarzu automatycznie podświetla wyłącznie legalne cele na stole (obsługując również wieloetapowy wybór dla *Podmianki* i *Apsik!*).
 
 ---
 
@@ -92,7 +92,7 @@ stateDiagram-v2
     Sterile --> Vaccinated : Szczepionka (poświata +1)
     Vaccinated --> Sterile : Wirus (zniszczenie szczepionki)
     Vaccinated --> Immunized : 2. Szczepionka (podwójna ramka + tarcza)
-    Immunized --> Immunized : Odporny na wirusy, Przeszczep i Złodzieja
+    Immunized --> Immunized : Odporny na wirusy, Podmiankę i Czarny rynek
 ```
 
 ---
@@ -107,11 +107,11 @@ Skład talii wyznaczany automatycznie przez `getDeckProfile(playerCount)` w `pac
 | **Organy (kolorowe + joker)** | 5×4 + 1 = **21** | 7×4 + 2 = **30** | 10×4 + 2 = **42** |
 | **Wirusy (kolorowe + joker)** | 4×4 + 1 = **17** | 6×4 + 2 = **26** | 8×4 + 2 = **34** |
 | **Szczepionki (kolorowe + joker)** | 4×4 + 4 = **20** | 6×4 + 5 = **29** | 8×4 + 7 = **39** |
-| **Przeszczep** | 3 | 4 | 6 |
-| **Złodziej organów** | 3 | 4 | 6 |
-| **Epidemia** | 2 | 3 | 3 |
-| **Rękawica lateksowa** | 1 | 1 | 1 |
-| **Błąd lekarski** | 1 | 2 | 2 |
+| **Podmianka** | 3 | 4 | 6 |
+| **Czarny rynek** | 3 | 4 | 6 |
+| **Apsik!** | 2 | 3 | 3 |
+| **Dezynfekcja** | 1 | 1 | 1 |
+| **Pomylona kartoteka** | 1 | 2 | 2 |
 
 ---
 
@@ -165,7 +165,7 @@ wirus/
 │           ├── types.ts                          # Kontrakty kart, stanu gry, pokoju i payloadów akcji
 │           ├── labels.ts                         # Polskie nazwy i opisy organów oraz terapii
 │           ├── deck.ts                           # Skalowanie talii (68/99/133), generator i Fisher-Yates
-│           ├── rules.ts                          # Czyste reguły, legalne cele i max-matching dla Epidemii
+│           ├── rules.ts                          # Czyste reguły, legalne cele i max-matching dla Apsik!
 │           ├── engine.ts                         # Niezmienniczy silnik gry, tasowanie pod spód, sanityzacja
 │           ├── deck.test.ts                      # Testy jednostkowe talii i skalowania
 │           ├── rules.test.ts                     # Testy reguł i edge case'ów wielokolorowych
@@ -192,7 +192,7 @@ wirus/
             │   ├── socket.ts                     # Singleton klienta Socket.IO
             │   ├── session.ts                    # Persystencja sesji w localStorage i linki /room/:code
             │   ├── theme.ts                      # Persystencja wybranego skina kart (pop / foil)
-            │   ├── interaction.ts                # Maszyna stanów wyboru kart, Przeszczepu i Epidemii
+            │   ├── interaction.ts                # Maszyna stanów wyboru kart, Podmianki i Apsik!
             │   ├── session.test.ts               # Testy sesji i parsowania URL
             │   ├── theme.test.ts                 # Testy przełączania i zapisu skinów
             │   └── interaction.test.ts           # Testy przepływu interakcji UI

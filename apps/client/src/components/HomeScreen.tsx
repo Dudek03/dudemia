@@ -92,10 +92,10 @@ export function HomeScreen({
           <header className="brand-header">
             <div className="brand-badge">KARCIANKA ONLINE • 2–10 GRACZY</div>
             <h1 className="brand-title">
-              WIRUS<span>!</span>
+              DUDEMIA<span>!</span>
             </h1>
             <p className="brand-subtitle">
-              Skompletuj 4 zdrowe organy zanim epidemia opanuje oddział. Graj na komputerze lub
+              Skompletuj 4 zdrowe organy zanim dudemia opanuje oddział. Graj na komputerze lub
               telefonie — bez logowania.
             </p>
           </header>

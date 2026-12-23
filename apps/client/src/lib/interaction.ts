@@ -383,21 +383,21 @@ export function getInteractionPrompt(
       switch (card.therapy) {
         case 'transplant':
           return state.transplantFirst
-            ? 'Przeszczep (2/2): wybierz 2. podświetlony organ do zamiany.'
-            : 'Przeszczep (1/2): wybierz 1. podświetlony organ do zamiany.';
+            ? 'Podmianka (2/2): wybierz 2. podświetlony organ do zamiany.'
+            : 'Podmianka (1/2): wybierz 1. podświetlony organ do zamiany.';
         case 'organ_thief':
-          return 'Złodziej organów: kliknij podświetlony organ rywala, aby go ukraść.';
+          return 'Czarny rynek: kliknij podświetlony organ rywala, aby go przejąć.';
         case 'epidemic': {
           const maxT = computeEpidemicMaxTransfers(toPseudoPlayers(game), game.myPlayerId);
           const done = state.epidemicTransfers.length;
           return state.epidemicActiveSourceOrganId
-            ? `Epidemia (${done + 1}/${maxT}): wybierz podświetlony sterylny organ przeciwnika.`
-            : `Epidemia (${done + 1}/${maxT}): wybierz swój podświetlony zarażony organ.`;
+            ? `Apsik! (${done + 1}/${maxT}): wybierz podświetlony sterylny organ przeciwnika.`
+            : `Apsik! (${done + 1}/${maxT}): wybierz swój podświetlony zarażony organ.`;
         }
         case 'latex_glove':
-          return 'Rękawica lateksowa: kliknij „Użyj terapii”, aby pozbawić rywali kart na ręce.';
+          return 'Dezynfekcja: kliknij „Użyj terapii”, aby pozbawić rywali kart na ręce.';
         case 'medical_error':
-          return 'Błąd lekarski: kliknij panel przeciwnika, z którym chcesz zamienić całe ciało.';
+          return 'Pomylona kartoteka: kliknij panel przeciwnika, z którym chcesz zamienić całe ciało.';
       }
   }
 }

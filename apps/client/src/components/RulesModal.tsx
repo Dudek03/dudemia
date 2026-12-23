@@ -21,7 +21,7 @@ export function RulesModal({ open, onClose }: RulesModalProps) {
     <div className="modal-backdrop" role="dialog" aria-modal="true" onClick={onClose}>
       <div className="modal-card rules-modal" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h2>Zasady gry WIRUS!</h2>
+          <h2>Zasady gry DUDEMIA!</h2>
           <button type="button" className="btn btn-ghost btn-sm" onClick={onClose}>
             Zamknij
           </button>
@@ -68,8 +68,8 @@ export function RulesModal({ open, onClose }: RulesModalProps) {
               <li>
                 <span className="legend-dot dot-immunized" />
                 <strong>Uodporniony (podwójna ramka + tarcza):</strong> 2 szczepionki. Chroniony na
-                zawsze przed wirusami, Przeszczepem i Złodziejem (nie chroni przed Błędem
-                lekarskim).
+                zawsze przed wirusami, Podmianką i Czarnym rynkiem (nie chroni przed Pomyloną
+                kartoteką).
               </li>
             </ul>
           </section>

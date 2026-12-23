@@ -294,7 +294,7 @@ describe('playCard — Vaccine (vaccinate, cure, immunize)', () => {
 });
 
 describe('playCard — Therapies', () => {
-  it('Przeszczep swaps two organs (with their modifiers) between any two players', () => {
+  it('Podmianka swaps two organs (with their modifiers) between any two players', () => {
     const state = makeState();
     state.players[0].hand = [therapy('t1', 'transplant'), organ('o1', 'red'), organ('o2', 'blue')];
     state.players[1].body = [slot(organ('b2', 'red'), { viruses: [virus('v1', 'red')] })];
@@ -318,7 +318,7 @@ describe('playCard — Therapies', () => {
     expect(res.state.discardPile.map((c) => c.id)).toContain('t1');
   });
 
-  it('Złodziej organów steals a non-immunized organ into actor body and can trigger a win', () => {
+  it('Czarny rynek steals a non-immunized organ into actor body and can trigger a win', () => {
     const state = makeState();
     state.players[0].hand = [therapy('t1', 'organ_thief'), organ('o1', 'red'), organ('o2', 'blue')];
     state.players[0].body = [
@@ -343,7 +343,7 @@ describe('playCard — Therapies', () => {
     expect(res.state.winnerId).toBe('p1');
   });
 
-  it('Epidemia moves maximum possible viruses to chosen sterile opponent organs and can win', () => {
+  it('Apsik! moves maximum possible viruses to chosen sterile opponent organs and can win', () => {
     const state = makeState();
     state.players[0].hand = [therapy('t1', 'epidemic'), organ('o1', 'red'), organ('o2', 'blue')];
     state.players[0].body = [
@@ -368,7 +368,7 @@ describe('playCard — Therapies', () => {
     expect(res.state.winnerId).toBe('p1');
   });
 
-  it('Rękawica lateksowa discards all other players hands, refills them on their skipped turns, and returns turn to actor', () => {
+  it('Dezynfekcja discards all other players hands, refills them on their skipped turns, and returns turn to actor', () => {
     const state = makeState();
     state.players[0].hand = [therapy('t-glove', 'latex_glove'), organ('a1', 'red'), organ('a2', 'blue')];
     state.players[1].hand = [organ('b1', 'red'), organ('b2', 'green'), organ('b3', 'blue')];
@@ -388,7 +388,7 @@ describe('playCard — Therapies', () => {
     expect(res.state.discardPile.map((c) => c.id)).toContain('t-glove');
   });
 
-  it('Błąd lekarski swaps entire bodies including immunized organs and empty bodies', () => {
+  it('Pomylona kartoteka swaps entire bodies including immunized organs and empty bodies', () => {
     const state = makeState();
     state.players[0].hand = [therapy('t-err', 'medical_error'), organ('a1', 'red'), organ('a2', 'blue')];
     state.players[0].body = [];

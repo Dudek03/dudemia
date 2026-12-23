@@ -64,8 +64,8 @@ describe('OrganSlotCard visual states (anti-clutter UI)', () => {
     expect(screen.getByTestId('organ-immunized-badge')).toBeInTheDocument();
   });
 
-  it('renders HandCard for therapy cards with Polish label', () => {
-    render(
+  it('renders HandCard for therapy cards with DUDEMIA! Polish labels (Dezynfekcja & Apsik!)', () => {
+    const { rerender } = render(
       <HandCard
         card={{ id: 't1', kind: 'therapy', therapy: 'latex_glove' }}
         playable={true}
@@ -74,7 +74,18 @@ describe('OrganSlotCard visual states (anti-clutter UI)', () => {
         onClick={() => {}}
       />
     );
-    expect(screen.getByText('Rękawica lateksowa')).toBeInTheDocument();
+    expect(screen.getByText('Dezynfekcja')).toBeInTheDocument();
+
+    rerender(
+      <HandCard
+        card={{ id: 't2', kind: 'therapy', therapy: 'epidemic' }}
+        playable={true}
+        selected={false}
+        discardSelected={false}
+        onClick={() => {}}
+      />
+    );
+    expect(screen.getByText('Apsik!')).toBeInTheDocument();
   });
 
   it('renders redesigned clean symmetrical Bone organ SVG with corner indices on hand card', () => {

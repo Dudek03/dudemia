@@ -362,11 +362,11 @@ export function playCard(
 
   if (payload.kind === 'transplant') {
     if (card.therapy !== 'transplant') {
-      return { ok: false, error: 'Wybrana karta to nie Przeszczep.' };
+      return { ok: false, error: 'Wybrana karta to nie Podmianka.' };
     }
     const playerA = next.players.find((p) => p.id === payload.playerAId);
     const playerB = next.players.find((p) => p.id === payload.playerBId);
-    if (!playerA || !playerB) return { ok: false, error: 'Nie znaleziono graczy do przeszczepu.' };
+    if (!playerA || !playerB) return { ok: false, error: 'Nie znaleziono graczy do podmianki.' };
 
     const idxA = playerA.body.findIndex((s) => s.organ.id === payload.organAId);
     const idxB = playerB.body.findIndex((s) => s.organ.id === payload.organBId);
@@ -388,7 +388,7 @@ export function playCard(
       makeLog(
         actor.id,
         'transplant',
-        `${actor.nickname} zagrał(a) Przeszczep: zamieniono ${ORGAN_COLOR_LABELS[slotA.organ.color]} (${playerA.nickname}) z ${ORGAN_COLOR_LABELS[slotB.organ.color]} (${playerB.nickname}).`
+        `${actor.nickname} zagrał(a) Podmiankę: zamieniono ${ORGAN_COLOR_LABELS[slotA.organ.color]} (${playerA.nickname}) z ${ORGAN_COLOR_LABELS[slotB.organ.color]} (${playerB.nickname}).`
       )
     );
     return { ok: true, state: finalizeTurn(next, actor.id, rng) };
@@ -396,10 +396,10 @@ export function playCard(
 
   if (payload.kind === 'organ_thief') {
     if (card.therapy !== 'organ_thief') {
-      return { ok: false, error: 'Wybrana karta to nie Złodziej organów.' };
+      return { ok: false, error: 'Wybrana karta to nie Czarny rynek.' };
     }
     if (payload.targetPlayerId === actor.id) {
-      return { ok: false, error: 'Nie możesz ukraść własnego organu.' };
+      return { ok: false, error: 'Nie możesz przejąć własnego organu.' };
     }
     const targetPlayer = next.players.find((p) => p.id === payload.targetPlayerId);
     if (!targetPlayer) return { ok: false, error: 'Nie znaleziono docelowego gracza.' };
@@ -409,7 +409,7 @@ export function playCard(
 
     const slot = targetPlayer.body[slotIdx];
     if (getOrganStatus(slot) === 'immunized') {
-      return { ok: false, error: 'Nie można ukraść uodpornionego organu.' };
+      return { ok: false, error: 'Nie można przejąć uodpornionego organu.' };
     }
     if (!canPlayOrgan(actor, slot.organ)) {
       return { ok: false, error: 'Masz już organ w tym kolorze.' };
@@ -425,7 +425,7 @@ export function playCard(
       makeLog(
         actor.id,
         'organ_thief',
-        `${actor.nickname} ukradł(a) organ (${ORGAN_COLOR_LABELS[stolen.organ.color]}) graczowi ${targetPlayer.nickname}!`
+        `${actor.nickname} użył(a) Czarnego rynku i przejął/przejęła organ (${ORGAN_COLOR_LABELS[stolen.organ.color]}) gracza ${targetPlayer.nickname}!`
       )
     );
     return { ok: true, state: finalizeTurn(next, actor.id, rng) };
@@ -433,7 +433,7 @@ export function playCard(
 
   if (payload.kind === 'epidemic') {
     if (card.therapy !== 'epidemic') {
-      return { ok: false, error: 'Wybrana karta to nie Epidemia.' };
+      return { ok: false, error: 'Wybrana karta to nie Apsik!.' };
     }
     const validation = validateEpidemicTransfers(next.players, actor.id, payload.transfers);
     if (!validation.ok) return validation;
@@ -454,7 +454,7 @@ export function playCard(
       makeLog(
         actor.id,
         'epidemic',
-        `${actor.nickname} wywołał(a) Epidemię i przeniósł/przeniosła ${payload.transfers.length} wirus(y) na organy przeciwników!`
+        `${actor.nickname} zagrał(a) Apsik! i przerzucił(a) ${payload.transfers.length} wirus(y) na organy przeciwników!`
       )
     );
     return { ok: true, state: finalizeTurn(next, actor.id, rng) };
@@ -462,7 +462,7 @@ export function playCard(
 
   if (payload.kind === 'latex_glove') {
     if (card.therapy !== 'latex_glove') {
-      return { ok: false, error: 'Wybrana karta to nie Rękawica lateksowa.' };
+      return { ok: false, error: 'Wybrana karta to nie Dezynfekcja.' };
     }
     actor.hand.splice(cardIdx, 1);
     next.discardPile.push(card);
@@ -478,7 +478,7 @@ export function playCard(
       makeLog(
         actor.id,
         'latex_glove',
-        `${actor.nickname} użył(a) Rękawicy lateksowej! Pozostali odrzucili ręce, dobrali po 3 karty w swoich turach — kolej wraca do ${actor.nickname}.`
+        `${actor.nickname} użył(a) Dezynfekcji! Pozostali odrzucili ręce, dobrali po 3 karty w swoich turach — kolej wraca do ${actor.nickname}.`
       )
     );
     return { ok: true, state: finalizeTurn(next, actor.id, rng, true) };
@@ -486,7 +486,7 @@ export function playCard(
 
   if (payload.kind === 'medical_error') {
     if (card.therapy !== 'medical_error') {
-      return { ok: false, error: 'Wybrana karta to nie Błąd lekarski.' };
+      return { ok: false, error: 'Wybrana karta to nie Pomylona kartoteka.' };
     }
     if (payload.targetPlayerId === actor.id) {
       return { ok: false, error: 'Musisz wybrać innego gracza do wymiany ciała.' };
@@ -506,7 +506,7 @@ export function playCard(
       makeLog(
         actor.id,
         'medical_error',
-        `${actor.nickname} zagrał(a) Błąd lekarski i zamienił(a) całe swoje ciało z graczem ${targetPlayer.nickname}!`
+        `${actor.nickname} zagrał(a) Pomyloną kartotekę i zamienił(a) całe swoje ciało z graczem ${targetPlayer.nickname}!`
       )
     );
     return { ok: true, state: finalizeTurn(next, actor.id, rng) };

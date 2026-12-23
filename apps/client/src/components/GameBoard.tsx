@@ -518,7 +518,7 @@ export function GameBoard({
       {game.phase === 'finished' && (
         <div className="modal-backdrop" role="dialog" aria-modal="true">
           <div className="modal-card victory-modal">
-            <span className="eyebrow">EPIDEMIA OPANOWANA!</span>
+            <span className="eyebrow">DUDEMIA OPANOWANA!</span>
             <h2>
               {winner?.id === myPlayerId
                 ? 'Wygrywasz partię!'

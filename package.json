@@ -1,0 +1,24 @@
+{
+  "name": "wirus-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Przeglądarkowa gra karciana WIRUS! (desktop + mobile, 2-10 graczy)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run build -w @wirus/shared && concurrently -n shared,server,client -c magenta,cyan,green \"npm run dev -w @wirus/shared\" \"npm run dev -w @wirus/server\" \"npm run dev -w @wirus/client\"",
+    "build": "npm run build -w @wirus/shared && npm run build -w @wirus/server && npm run build -w @wirus/client",
+    "start": "node apps/server/dist/index.js",
+    "test": "npm test -w @wirus/shared && npm test -w @wirus/server && npm test -w @wirus/client",
+    "typecheck": "npm run typecheck -w @wirus/shared && npm run typecheck -w @wirus/server && npm run typecheck -w @wirus/client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
